@@ -2,63 +2,55 @@
 <html lang="ru">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width", initial-scale="1.0">
-        <title>Red Hands Space  </title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Red Hands Space</title>
+        <link rel="icon" href="images/logo.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="css/main.css">
     </head>
-    <body>
-        <nav>
-            <div id="nav-bar">
-                <img src="images/avatar2.png" width="64">
-                <h2>Welcome to Red Hands Space!</h2>
-                <a href=""><img src="images/menu-button.png"></a>
-            </div>
-        </nav>
+    <body data-page="index">
+        <div id="splash">
+            <img src="images/logo.png" alt="">
+            <h1>Welcome to Red Hands Space</h1>
+        </div>
+        <nav id="site-nav"></nav>
         <main>
-            <section>
-                <h1 align="center">--- Новости ---</h1>
-                <div>
-                    <h2>[23.11.2026] Я купил домен!</h2>
+            <div class="container">
+                <p class="lede">
+                    Личный сайт
+                </p>
+
+                <div class="card">
+                    <h2>[03.12.2026] Ветка ai-redesign.</h2>
                     <p>
-                        Итак я долго этого ждал и это свершилось! Я наконец купил домен red-hands.com на 1 год.
+                        Времени на сайт сейчас мало, поэтому завёл отдельную ветку <code>ai-redesign</code> — тут сайт собирает ИИ,
+                        а <code>main</code> остаётся моим ручным учебным проектом, как и было задумано изначально.
                     </p>
                     <p>
-                        На данный момент сайт будет находится в разработке поэтому стоит проверять его каждый день,
-                        чтобы увидеть изменения. Я делаю его без активного участия ИИ, параллельно обучаясь HTML/CSS/JS.
-                        Пока я разрабатываю сайт вкладка новостей также будет на главной, чтобы было быстрее её найти.
-                    </p>
-                </div>
-                <div>
-                    <h2>[24.11.2026] Панель навигации добавлена.</h2>
-                    <p>
-                        Я добавил панель навигации на сайт. Она еще не функциональна, а завтра я планирую это исправить.
-                        А сейчас я покажу список. На сайт были добавлены:
-                    </p>
-                    <ul>
-                        <li>Иконка Red Hands</li>
-                        <li>Надпись Welcome</li>
-                        <li>Кнопка Menu</li>
-                        <li>Новости</li>
-                    </ul>
-                    <p>
-                        HTML реально интересно изучать и теперь я понимаю фронтэндеров. Фидбек от написания кода до результата мгновенен!
+                        <a href="devlog.html">Читать весь devlog →</a>
                     </p>
                 </div>
-                <div>
-                    <h2>[02.12.2026] Редизайн сайта.</h2>
-                    <p>
-                        И вот теперь это настоящий Red Hands Space! Фон взят из аватарки и он похож на красный шум с волнами.
-                        Кажется сайт стал более мрачным? Но тем не менее мне нравится в этом есть свой стиль. Также из-за того, 
-                        что я изменил цвет заголовков теперь их легче воспринимать. Вероятно еще вы заметили что сайт стало легче читать, не так
-                    </p>
-                    <p>
-                        Далее пойдет кнопка навигации, я хочу добавить несколько страниц, чтобы я мог распределять контент сайта.
-                        И в конечном итоге мне нравится куда это все идет, а еще на новом ноутбуке работается одно удовольствие, поэтому
-                        разработка сайта думаю пойдет быстрее, несмотря на грядующие сессии... 
-                    </p>
-                </div>
-            </section>
+            </div>
         </main>
-        
+        <footer>Red Hands &middot; 2026</footer>
+        <script src="js/main.js" defer></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const splash = document.getElementById("splash");
+                if (!splash) return;
+                document.body.style.overflow = "hidden";
+                const dismiss = () => {
+                    splash.classList.add("hidden");
+                    document.body.style.overflow = "";
+                };
+                const timer = setTimeout(dismiss, 2000);
+                splash.addEventListener("click", () => {
+                    clearTimeout(timer);
+                    dismiss();
+                });
+            });
+        </script>
     </body>
 </html>
