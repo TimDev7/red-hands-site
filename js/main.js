@@ -2,6 +2,7 @@ const NAV_LINKS = [
     { page: "index", href: "index.html", label: "Главная" },
     { page: "devlog", href: "devlog.html", label: "Devlog" },
     { page: "projects", href: "projects.html", label: "Проекты" },
+    { page: "testers", href: "testers.html", label: "Тестерам" },
     { page: "about", href: "about.html", label: "О себе" },
     { page: "contacts", href: "contacts.html", label: "Контакты" },
 ];
@@ -37,6 +38,15 @@ function renderNav() {
         const isOpen = navLinks.classList.toggle("open");
         toggle.setAttribute("aria-expanded", String(isOpen));
     });
+
+    syncNavHeight();
+    window.addEventListener("resize", syncNavHeight);
+}
+
+function syncNavHeight() {
+    const navBar = document.getElementById("nav-bar");
+    if (!navBar) return;
+    document.body.style.paddingTop = `${navBar.offsetHeight}px`;
 }
 
 document.addEventListener("DOMContentLoaded", renderNav);
