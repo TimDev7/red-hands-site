@@ -55,6 +55,67 @@ main h2 {
     margin: 0 auto 32px;
 }
 
+.discord-cta {
+    text-align: center;
+    margin: 0 0 32px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: var(--accent);
+    color: var(--text);
+    font-weight: bold;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+.btn:hover {
+    background-color: #ff5a3c;
+    color: var(--text);
+    text-decoration: none;
+}
+
+/* news banners */
+
+.news-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background-color: var(--bg);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.news-banner:hover {
+    border-color: #ff5a3c;
+    text-decoration: none;
+}
+
+.news-banner-title {
+    margin: 0 0 4px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.news-banner-link {
+    margin: 0;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.news-banner-icon {
+    width: 56px;
+    flex-shrink: 0;
+}
+
 /* splash */
 
 #splash {
@@ -131,8 +192,10 @@ main h2 {
     background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.65)), url("../images/background.png");
     background-repeat: repeat;
     border-bottom: 4px solid var(--accent);
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 20;
 }
 
@@ -235,6 +298,48 @@ main h2 {
 
 .card p:last-child {
     margin-bottom: 0;
+}
+
+/* tabs */
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.tab-button {
+    background-color: var(--card);
+    color: var(--text-muted);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tab-button:hover {
+    color: var(--text);
+}
+
+.tab-button.active {
+    color: var(--text);
+    border-color: var(--accent);
+}
+
+.game-meta {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.game-embed {
+    text-align: center;
+}
+
+.game-embed iframe {
+    max-width: 100%;
+    border-radius: 8px;
 }
 
 /* footer */
